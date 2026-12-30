@@ -15,8 +15,6 @@ The good news: you don't have to downgrade. The fix is to rebuild one Wine file
 (`ntdll.dll`) with a tiny patch and set one environment variable — about a minute
 to build, and the game starts and plays. Verified on Wine 11.21.
 
----
-
 ## What went wrong
 
 ### The problem
