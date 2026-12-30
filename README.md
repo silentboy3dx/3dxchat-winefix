@@ -40,8 +40,6 @@ thread blocks, and no window ever appears.
 - The older Wine loader did **not** call those DLL TLS callbacks at all — an
   accident of the old loader, which is exactly why Wine 8.3 "just worked".
 
----
-
 ## Applying the fix
 
 The repo ships `wine-patch.sh`, which does the whole fix automatically: it
@@ -114,8 +112,6 @@ bottles-cli edit -b <bottle-name> --env-var WINE_SKIP_TLS_CALLBACKS=GameAssembly
   (`not calling TLS callbacks of "GameAssembly.dll"`). *(verified)*
 - **Live test: log in and play** on the real screen → definitive end-to-end
   proof. *(verified)*
-
----
 
 ## FAQ
 
