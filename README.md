@@ -1,8 +1,8 @@
 # 3DXChat hanging on Wine newer than 8.3 — cause and fix
 
-> Working draft (English) for the 3DXForum post. Everything marked *(verified)* was
-> measured on 2026-12-29 (CET) on: Artix Linux (Hyprland/Wayland), Bottles (Flatpak),
-> Kron4ek Wine 11.21, NVIDIA RTX 5070 (12 GB), Unity 2021.3.45f2.
+> Everything marked *(verified)* was measured on 2026-12-29 (CET) on: Artix Linux
+> (Hyprland/Wayland), Bottles (Flatpak), Kron4ek Wine 11.21, NVIDIA RTX 5070 (12 GB),
+> Unity 2021.3.45f2.
 
 
 
@@ -82,7 +82,7 @@ The work directory needs roughly **500 MB** free.
 ### Get and run the patch
 
 ```bash
-git clone https://github.com/johnnymast/3dxchat-winefix.git
+git clone https://github.com/silentboy3dx/3dxchat-winefix.git
 cd 3dxchat-winefix
 ./wine-patch.sh
 ```
@@ -99,8 +99,6 @@ undo it, just unset the variable — no need to restore the DLL.
 
 So to turn the fix on, we add that variable to the bottle in Bottles.
 
-*(Screenshots: placeholders below — actual shots to be added.)*
-
 1. Open Bottles → click your bottle (the 3DXChat bottle).
 2. Go to **Settings / Preferences**.
 3. Find the **"Environment Variables"** section (in the **System** part of the
@@ -108,11 +106,6 @@ So to turn the fix on, we add that variable to the bottle in Bottles.
 4. Add a variable — **Name:** `WINE_SKIP_TLS_CALLBACKS`, **Value:**
    `GameAssembly.dll`.
 5. Save → the bottle launches from now on with the env var set.
-
-[screenshot 1] Settings → Environment Variables (empty, before adding).
-[screenshot 2] Environment Variables with `WINE_SKIP_TLS_CALLBACKS = GameAssembly.dll` added.
-[screenshot 3] (optional) game launch after adding, with the log line
-`wine: not calling TLS callbacks of "GameAssembly.dll"` as proof the switch works.
 
 > **Tip (recent Bottles, v51.18+):** if the "Add variable" button does not
 > appear, enter the variable as **one string**
