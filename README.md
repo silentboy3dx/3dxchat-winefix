@@ -1,11 +1,11 @@
-# 3DXChat hanging on Wine newer than 8.3 — cause and fix
+# 3DXChat won't work on Wine 8.4+
 
 > Everything marked *(verified)* was measured on 2026-12-29 (CET) on: Artix Linux
 > (Hyprland/Wayland), Bottles (Flatpak), Kron4ek Wine 11.21, NVIDIA RTX 5070 (12 GB),
 > Unity 2021.3.45f2.
 
 <p align="center">
-    <img src="assets/tux.png" width="250"  height="250" />
+    <img src="assets/tux.png" alt="A cute picture of Tux" />
 </p>
 
 **TL;DR**
