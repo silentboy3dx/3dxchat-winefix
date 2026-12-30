@@ -155,8 +155,6 @@ automatically (it reads your runner's Wine version and fetches
 downloaded separately. The script applies the patch to the source and builds the
 patched `ntdll.dll` — no manual downloads needed.
 
----
-
 ## The patch
 
 If you're curious about what the patch does, below you'll find the actual patch.
@@ -252,9 +250,6 @@ The whole patch is 75 lines / 3206 bytes, three hunks:
      if (!NtOpenKey( &hkey, KEY_QUERY_VALUE, &attr ))
      {
 ```
-
----
-
 ## License
 
 The repo and `wine-patch.sh` are released under the MIT License (full text below):
@@ -285,8 +280,6 @@ SOFTWARE.
 
 - **The patch** comes from the m3dr-unix-patcher project. Its Wine-derived parts (`src/ncrypt/`, the patched `ntdll.dll` built from Wine source) are **GNU LGPL 2.1 or later**; the rest of that repository does not have a license yet.
 - **The rebuilt `ntdll.dll`** you produce is built from official WineHQ source → it falls under **LGPL 2.1+** as well. Fine for personal use and for redistribution under those terms.
-
----
 
 ## Sources
 
