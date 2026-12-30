@@ -4,8 +4,6 @@
 > (Hyprland/Wayland), Bottles (Flatpak), Kron4ek Wine 11.21, NVIDIA RTX 5070 (12 GB),
 > Unity 2021.3.45f2.
 
-
-
 <p align="center">
     <img src="assets/tux.png" width="250"  height="250" />
 </p>
@@ -47,10 +45,6 @@ thread blocks, and no window ever appears.
   history pinned the breaking loader change at 8.4+. *(verified)*
 - The older Wine loader did **not** call those DLL TLS callbacks at all — an
   accident of the old loader, which is exactly why Wine 8.3 "just worked".
-
-> **Short version (for the post):** *"3DXChat hangs on every Wine newer than
-> 8.3 because Wine's loader deadlocks on the game's anti-tamper TLS callbacks.
-> Wine 8.3 didn't call them — that's why it 'just worked'."*
 
 ---
 
@@ -126,10 +120,6 @@ bottles-cli edit -b <bottle-name> --env-var WINE_SKIP_TLS_CALLBACKS=GameAssembly
   (`not calling TLS callbacks of "GameAssembly.dll"`). *(verified)*
 - **Live test: log in and play** on the real screen → definitive end-to-end
   proof. *(verified)*
-
-> **Short version (for the post):** *"Run wine-patch.sh, pick your bottle, add
-> WINE_SKIP_TLS_CALLBACKS=GameAssembly.dll in the bottle's Environment
-> Variables — and the game starts on the newest Wine."*
 
 ---
 
@@ -302,8 +292,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-> **Short version (for the post):** *"Repo and script: MIT (full text above). The patch and the rebuilt ntdll.dll follow Wine's LGPL 2.1+."*
 
 - **The patch** comes from the m3dr-unix-patcher project. Its Wine-derived parts (`src/ncrypt/`, the patched `ntdll.dll` built from Wine source) are **GNU LGPL 2.1 or later**; the rest of that repository does not have a license yet.
 - **The rebuilt `ntdll.dll`** you produce is built from official WineHQ source → it falls under **LGPL 2.1+** as well. Fine for personal use and for redistribution under those terms.
