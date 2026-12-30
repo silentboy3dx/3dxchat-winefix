@@ -1,4 +1,4 @@
-# Fix? 3DXChat won't work on Wine 8.4 and above
+# 3DXChat won't work on Wine 8.4 above
 
 <p align="center">
     <img src="assets/tux.png" width="140" alt="A cute picture of Tux" />
